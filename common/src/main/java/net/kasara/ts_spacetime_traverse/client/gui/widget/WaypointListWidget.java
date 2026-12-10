@@ -8,10 +8,10 @@ import net.kasara.ts_spacetime_traverse.util.WaypointData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
@@ -79,7 +79,7 @@ public class WaypointListWidget extends ObjectSelectionList<WaypointListWidget.E
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             int x = this.getContentX();
             int y = this.getContentY();
             int w = this.getWidth();
@@ -98,7 +98,7 @@ public class WaypointListWidget extends ObjectSelectionList<WaypointListWidget.E
 
             // クイックアイコン描画
             graphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     data.uuid().equals(quick) ? TRUE_QUICK_ICON : FALSE_QUICK_ICON,
                     x + 4, y + 2, 0, 0, 16, 16, 16, 16
             );
@@ -110,11 +110,11 @@ public class WaypointListWidget extends ObjectSelectionList<WaypointListWidget.E
             this.nameWidget.setMessage(Component.literal(data.name()).withStyle(
                     data.uuid().equals(quick) ? ChatFormatting.YELLOW : ChatFormatting.WHITE
             ));
-            this.nameWidget.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+            this.nameWidget.extractRenderState(graphics);
 
             // 座標描画
             this.positionWidget.setPosition(textX, y + 11);
-            this.positionWidget.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+            this.positionWidget.extractRenderState(graphics);
 
             int maxWidth = getWidth() - 30; // ざっくり
             this.nameWidget.setMaxWidth(maxWidth);

@@ -2,10 +2,14 @@ package net.kasara.ts_spacetime_traverse.fabric;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import net.kasara.ts_spacetime_traverse.client.option.ModKeyMappingsCommon;
 import net.kasara.ts_spacetime_traverse.client.render.entity.PortalRenderer;
+import net.kasara.ts_spacetime_traverse.entity.PortalEntity;
 import net.kasara.ts_spacetime_traverse.network.ModPacketsCommon;
 import net.kasara.ts_spacetime_traverse.fabric.client.ModClientEvents;
 import net.kasara.ts_spacetime_traverse.fabric.client.option.ModKeyMappings;
@@ -28,7 +32,8 @@ public class TSSpacetimeTraverseClient implements ClientModInitializer {
         ModClientEvents.register();
 
         // ポータルエンティティ描画登録
-        EntityRenderers.register(ModEntities.PORTAL, PortalRenderer::new);
+        EntityRendererProvider<PortalEntity> portal = PortalRenderer::new;
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(ModEntities.PORTAL), portal);
 
         // S2Cパケット登録
         ModPackets.registerS2CPackets();

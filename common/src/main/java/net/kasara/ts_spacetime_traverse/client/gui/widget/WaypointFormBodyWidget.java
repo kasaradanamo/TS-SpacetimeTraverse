@@ -176,58 +176,58 @@ public class WaypointFormBodyWidget extends ContainerObjectSelectionList<Waypoin
          * 各フレームごとの描画処理
          */
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             int xCenter = screen.width / 2;
             int y = this.getContentY() + VERTICAL_SPACING;
 
             // 名前
             nameLabel.setX(xCenter - nameLabel.getWidth() / 2);
             nameLabel.setY(y);
-            nameLabel.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+            nameLabel.extractRenderState(graphics);
             y += FIELD_HEIGHT - VERTICAL_SPACING * 2;
 
             // 名前入力
             nameField.setPosition(xCenter - nameField.getWidth() / 2, y);
-            nameField.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+            nameField.extractRenderState(graphics);
             y += FIELD_HEIGHT + VERTICAL_SPACING * 3;
 
             // ディメンション
             dimensionLabel.setX(xCenter - dimensionLabel.getWidth() / 2);
             dimensionLabel.setY(y);
-            dimensionLabel.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+            dimensionLabel.extractRenderState(graphics);
             y += FIELD_HEIGHT - VERTICAL_SPACING * 2;
 
             // ディメンション入力
             dimensionField.setPosition(xCenter - dimensionField.getWidth() / 2, y);
-            dimensionField.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+            dimensionField.extractRenderState(graphics);
             y += FIELD_HEIGHT + VERTICAL_SPACING * 3;
 
             // 座標ラベル
             xLabel.setX(xCenter - xLabel.getWidth() / 2 - XYZ_SPACING);
             xLabel.setY(y);
-            xLabel.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+            xLabel.extractRenderState(graphics);
 
             yLabel.setX(xCenter - yLabel.getWidth() / 2);
             yLabel.setY(y);
-            yLabel.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+            yLabel.extractRenderState(graphics);
 
             zLabel.setX(xCenter - zLabel.getWidth() / 2 + XYZ_SPACING);
             zLabel.setY(y);
-            zLabel.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+            zLabel.extractRenderState(graphics);
             y += FIELD_HEIGHT - VERTICAL_SPACING * 2;
 
             // 座標入力
             xField.setPosition(xCenter - xField.getWidth() / 2 - XYZ_SPACING, y);
             yField.setPosition(xCenter - yField.getWidth() / 2, y);
             zField.setPosition(xCenter - zField.getWidth() / 2 + XYZ_SPACING, y);
-            xField.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
-            yField.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
-            zField.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+            xField.extractRenderState(graphics);
+            yField.extractRenderState(graphics);
+            zField.extractRenderState(graphics);
             y += FIELD_HEIGHT + VERTICAL_SPACING * 3;
 
             // 向きボタン
             directionButton.setPosition(xCenter - directionButton.getWidth() / 2, y);
-            directionButton.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+            directionButton.extractRenderState(graphics);
         }
 
         /**

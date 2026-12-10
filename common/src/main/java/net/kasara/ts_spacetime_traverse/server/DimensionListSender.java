@@ -7,7 +7,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.border.BorderChangeListener;
 import net.minecraft.world.level.border.WorldBorder;
@@ -39,10 +38,10 @@ public final class DimensionListSender {
             DimensionBounds info = new DimensionBounds(
                     level.getMinY() + 1,
                     level.getMaxY() + 1,
-                    Mth.clamp(border.getCenterX() - half, -limit, limit),
-                    Mth.clamp(border.getCenterX() + half, -limit, limit),
-                    Mth.clamp(border.getCenterZ() - half, -limit, limit),
-                    Mth.clamp(border.getCenterZ() + half, -limit, limit)
+                    Math.clamp(border.getCenterX() - half, -limit, limit),
+                    Math.clamp(border.getCenterX() + half, -limit, limit),
+                    Math.clamp(border.getCenterZ() - half, -limit, limit),
+                    Math.clamp(border.getCenterZ() + half, -limit, limit)
             );
 
             map.put(key.identifier(), info);
